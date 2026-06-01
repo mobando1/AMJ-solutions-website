@@ -9,25 +9,25 @@ import {
 } from '@/components/ui/dialog';
 import { Calendar } from 'lucide-react';
 
-interface CalendlyButtonModalProps {
+interface BookingButtonModalProps {
   buttonText?: string;
   variant?: 'default' | 'outline' | 'secondary' | 'ghost';
   size?: 'default' | 'sm' | 'lg';
   className?: string;
 }
 
-export default function CalendlyButtonModal({
+export default function BookingButtonModal({
   buttonText = 'Book a Consultation',
   variant = 'default',
   size = 'default',
   className = '',
-}: CalendlyButtonModalProps) {
+}: BookingButtonModalProps) {
   const [open, setOpen] = useState(false);
 
-  const calendlyUrl = 'https://calendly.com/ana-amjsolutionsgroup/new-meeting';
+  const bookingUrl = 'https://outlook.office.com/book/amjsolutionsgroup@amjsolutionsgroup.com/';
 
   const handleClick = () => {
-    if (!calendlyUrl) {
+    if (!bookingUrl) {
       return;
     }
     setOpen(true);
@@ -40,7 +40,7 @@ export default function CalendlyButtonModal({
         size={size}
         onClick={handleClick}
         className={className}
-        data-testid="button-calendly-modal"
+        data-testid="button-booking-modal"
       >
         <Calendar className="h-4 w-4 mr-2" />
         {buttonText}
@@ -55,9 +55,9 @@ export default function CalendlyButtonModal({
             </DialogDescription>
           </DialogHeader>
           <div className="flex-1 overflow-hidden rounded-md border border-border">
-            {calendlyUrl ? (
+            {bookingUrl ? (
               <iframe
-                src={calendlyUrl}
+                src={bookingUrl}
                 width="100%"
                 height="100%"
                 frameBorder="0"
@@ -68,10 +68,10 @@ export default function CalendlyButtonModal({
                 <div className="space-y-2">
                   <Calendar className="h-12 w-12 mx-auto text-muted-foreground" />
                   <p className="text-sm text-muted-foreground">
-                    Calendly URL pending configuration
+                    Booking URL pending configuration
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Set VITE_CALENDLY_URL environment variable
+                    Set the booking URL in the component
                   </p>
                 </div>
               </div>

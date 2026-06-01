@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Mail, Phone, MapPin, Linkedin, Calendar, MessageSquare, CheckCircle2, Clock, Shield, Users } from 'lucide-react';
 
 export default function Contact() {
-  const calendlyUrl = 'https://calendly.com/ana-amjsolutionsgroup/new-meeting?hide_gdpr_banner=1';
+  const bookingUrl = 'https://outlook.office.com/book/amjsolutionsgroup@amjsolutionsgroup.com/';
 
   return (
     <div>
@@ -84,12 +84,12 @@ export default function Contact() {
               <Card className="overflow-hidden">
                 <CardContent className="p-0">
                   <iframe
-                    src={calendlyUrl}
+                    src={bookingUrl}
                     width="100%"
                     frameBorder="0"
                     title="Schedule a consultation"
                     className="w-full h-[600px] sm:h-[750px] lg:h-[900px]"
-                    data-testid="calendly-embed"
+                    data-testid="booking-embed"
                   />
                 </CardContent>
               </Card>
