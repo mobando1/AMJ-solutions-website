@@ -28,71 +28,57 @@ export default function Contact() {
 
       <section className="bg-background py-6 sm:py-8">
         <div className="mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
-            <div className="lg:col-span-2 order-2 lg:order-1">
-              <FadeIn direction="left">
-                <div className="lg:sticky lg:top-24">
-                  <h2 className="text-2xl font-semibold text-foreground mb-4">
-                    Schedule a Strategy Call
-                  </h2>
-                  <p className="text-muted-foreground mb-6">
-                    A 30-minute confidential conversation to understand your situation and explore how we can help.
-                  </p>
-
-                  <div className="space-y-4 mb-6">
-                    <h3 className="text-sm font-semibold text-foreground uppercase tracking-wide">What to Expect</h3>
-                    <div className="space-y-3">
-                      <div className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                        <p className="text-sm text-muted-foreground">Discuss your current challenges and priorities</p>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                        <p className="text-sm text-muted-foreground">Get an honest assessment of how we might help</p>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                        <p className="text-sm text-muted-foreground">Explore potential engagement approaches</p>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                        <p className="text-sm text-muted-foreground">No pressure, no obligation — just a conversation</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                    <div className="flex items-center gap-2">
-                      <Clock className="h-4 w-4 text-primary" />
-                      <span>30 minutes</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Shield className="h-4 w-4 text-primary" />
-                      <span>Confidential</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Users className="h-4 w-4 text-primary" />
-                      <span>With Ana Nelson</span>
-                    </div>
-                  </div>
+          <FadeIn>
+            <div className="max-w-3xl mb-6">
+              <h2 className="text-2xl font-semibold text-foreground mb-3">
+                Schedule a Strategy Call
+              </h2>
+              <p className="text-muted-foreground mb-5">
+                A 30-minute confidential conversation to understand your situation and explore how we can help.
+              </p>
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <Clock className="h-4 w-4 text-primary" />
+                  <span>30 minutes</span>
                 </div>
-              </FadeIn>
+                <div className="flex items-center gap-2">
+                  <Shield className="h-4 w-4 text-primary" />
+                  <span>Confidential</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Users className="h-4 w-4 text-primary" />
+                  <span>With Ana Nelson</span>
+                </div>
+              </div>
             </div>
+          </FadeIn>
 
-            <div className="lg:col-span-3 order-1 lg:order-2">
-              <FadeIn direction="right" delay={200}>
-                <iframe
-                  src={bookingUrl}
-                  width="100%"
-                  frameBorder="0"
-                  title="Schedule a consultation"
-                  scrolling="no"
-                  className="w-full h-[640px] sm:h-[780px] lg:h-[920px] block bg-transparent"
-                  data-testid="booking-embed"
-                />
-              </FadeIn>
+          <FadeIn delay={100}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 mb-8">
+              {[
+                'Discuss your current challenges and priorities',
+                'Get an honest assessment of how we might help',
+                'Explore potential engagement approaches',
+                'No pressure, no obligation — just a conversation',
+              ].map((item) => (
+                <div key={item} className="flex items-start gap-3">
+                  <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                  <p className="text-sm text-muted-foreground">{item}</p>
+                </div>
+              ))}
             </div>
-          </div>
+          </FadeIn>
+
+          <FadeIn delay={200}>
+            <iframe
+              src={bookingUrl}
+              width="100%"
+              frameBorder="0"
+              title="Schedule a consultation"
+              className="w-full h-[700px] sm:h-[820px] lg:h-[960px] block bg-transparent"
+              data-testid="booking-embed"
+            />
+          </FadeIn>
         </div>
       </section>
 
