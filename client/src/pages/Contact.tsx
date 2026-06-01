@@ -81,18 +81,15 @@ export default function Contact() {
 
             <div className="lg:col-span-3 order-1 lg:order-2">
               <FadeIn direction="right" delay={200}>
-              <Card className="overflow-hidden">
-                <CardContent className="p-0">
-                  <iframe
-                    src={bookingUrl}
-                    width="100%"
-                    frameBorder="0"
-                    title="Schedule a consultation"
-                    className="w-full h-[600px] sm:h-[750px] lg:h-[900px]"
-                    data-testid="booking-embed"
-                  />
-                </CardContent>
-              </Card>
+                <iframe
+                  src={bookingUrl}
+                  width="100%"
+                  frameBorder="0"
+                  title="Schedule a consultation"
+                  scrolling="no"
+                  className="w-full h-[640px] sm:h-[780px] lg:h-[920px] block bg-transparent"
+                  data-testid="booking-embed"
+                />
               </FadeIn>
             </div>
           </div>
