@@ -23,9 +23,3 @@ pnpm-debug.log*
 
 # tests
 coverage
-
-# Replit
-.replit
-replit.nix
-replit.md
-sedqnFdYk
