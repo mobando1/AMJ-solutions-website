@@ -70,14 +70,39 @@ export default function Contact() {
           </FadeIn>
 
           <FadeIn delay={200}>
+            {/* Desktop / tablet: inline Microsoft Bookings embed (renders well at >=768px) */}
             <iframe
               src={bookingUrl}
               width="100%"
               frameBorder="0"
               title="Schedule a consultation"
-              className="w-full h-[700px] sm:h-[820px] lg:h-[960px] block bg-transparent"
+              className="hidden md:block w-full h-[820px] lg:h-[960px] bg-transparent"
               data-testid="booking-embed"
             />
+
+            {/* Mobile: the embed is cramped on narrow screens, so open the full-screen booking page */}
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="button-booking-mobile"
+              className="md:hidden flex flex-col items-center gap-4 rounded-2xl border border-border bg-card px-6 py-10 text-center transition-colors active:bg-muted/50"
+            >
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
+                <Calendar className="h-7 w-7 text-primary" />
+              </span>
+              <span className="space-y-1">
+                <span className="block text-lg font-semibold text-foreground">
+                  Book your 30-minute call
+                </span>
+                <span className="block text-sm text-muted-foreground">
+                  Tap to choose a date and time on our secure booking page.
+                </span>
+              </span>
+              <span className="mt-1 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground">
+                Open booking calendar
+              </span>
+            </a>
           </FadeIn>
         </div>
       </section>
