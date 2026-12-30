@@ -1,11 +1,12 @@
 import express, { type Request, Response, NextFunction } from "express";
+import { registerEditor } from "./editor";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+// Railway's proxy sits in front of the app; this gives req.ip the visitor's address.
+app.set('trust proxy', 1);
 
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -46,6 +47,12 @@ app.use((req, res, next) => {
 
   next();
 });
+
+// Before the general body parsers: the editor sets its own size limits.
+registerEditor(app);
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
 
 (async () => {
   const server = await registerRoutes(app);

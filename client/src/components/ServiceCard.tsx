@@ -2,8 +2,11 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Button } from '@/components/ui/button';
 import { Check, LucideIcon, ArrowRight } from 'lucide-react';
 import { Link } from 'wouter';
+import { EditableIcon, T } from '@/lib/content';
 
 interface ServiceCardProps {
+  /** Where this card's edited copy is stored. */
+  id: string;
   title: string;
   description: string;
   outcomes?: string[];
@@ -14,10 +17,11 @@ interface ServiceCardProps {
 }
 
 export default function ServiceCard({
+  id,
   title,
   description,
   outcomes = [],
-  icon: Icon,
+  icon,
   onConsultationClick,
   learnMoreUrl,
   hideButton = false,
@@ -28,15 +32,15 @@ export default function ServiceCard({
   return (
     <Card className="h-full flex flex-col hover-elevate transition-all duration-200">
       <CardHeader className="space-y-4">
-        {Icon && (
+        {icon && (
           <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto flex items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/10 shadow-lg animate-pulse" style={{ animationDuration: '3s' }}>
-            <Icon className="w-8 h-8 sm:w-10 sm:h-10 text-primary" strokeWidth={1.5} />
+            <EditableIcon id={`${id}.icon`} icon={icon} className="w-8 h-8 sm:w-10 sm:h-10 text-primary" strokeWidth={1.5} />
           </div>
         )}
-        <CardTitle className="text-xl text-center">{title}</CardTitle>
+        <CardTitle className="text-xl text-center"><T id={`${id}.title`}>{title}</T></CardTitle>
       </CardHeader>
       <CardContent className="flex-1 space-y-4">
-        <p className={`text-sm text-muted-foreground leading-relaxed ${showLearnMore ? 'text-center' : ''}`}>{description}</p>
+        <p className={`text-sm text-muted-foreground leading-relaxed ${showLearnMore ? 'text-center' : ''}`}><T id={`${id}.text`}>{description}</T></p>
         {hasOutcomes && (
           <ul className="space-y-2">
             {outcomes.map((outcome, index) => (

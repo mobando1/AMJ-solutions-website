@@ -1,7 +1,9 @@
+import { Setting, useContactLinks } from '@/lib/content';
 import PageMeta from '@/components/PageMeta';
 import Section from '@/components/Section';
 
 export default function Terms() {
+  const links = useContactLinks();
   return (
     <div>
       <PageMeta title="Terms of Service" description="AMJ Solutions Group terms of service for website usage and consulting engagements." />
@@ -68,10 +70,10 @@ export default function Terms() {
               <p className="text-muted-foreground leading-relaxed">
                 For questions about these Terms of Service, please contact us at{' '}
                 <a
-                  href="mailto:ana@amjsolutionsgroup.com"
+                  href={links.email}
                   className="text-primary hover:underline"
                 >
-                  ana@amjsolutionsgroup.com
+                  <Setting name="site.email" />
                 </a>
               </p>
             </div>

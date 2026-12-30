@@ -4,6 +4,7 @@ export default function ServiceCardExample() {
   return (
     <div className="max-w-sm">
       <ServiceCard
+      id="example"
         title="Crisis Communications"
         description="Immediate, strategic response when your reputation is on the line. We help organizations navigate data breaches, leadership transitions, and public controversies."
         outcomes={[

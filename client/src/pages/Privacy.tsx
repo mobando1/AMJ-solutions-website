@@ -1,7 +1,9 @@
+import { Setting, useContactLinks } from '@/lib/content';
 import PageMeta from '@/components/PageMeta';
 import Section from '@/components/Section';
 
 export default function Privacy() {
+  const links = useContactLinks();
   return (
     <div>
       <PageMeta title="Privacy Policy" description="AMJ Solutions Group privacy policy. Learn how we collect, use, and protect your information." />
@@ -73,10 +75,10 @@ export default function Privacy() {
               <p className="text-muted-foreground leading-relaxed">
                 If you have questions about this Privacy Policy, please contact us at{' '}
                 <a
-                  href="mailto:ana@amjsolutionsgroup.com"
+                  href={links.email}
                   className="text-primary hover:underline"
                 >
-                  ana@amjsolutionsgroup.com
+                  <Setting name="site.email" />
                 </a>
               </p>
             </div>

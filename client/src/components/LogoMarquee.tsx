@@ -1,26 +1,15 @@
-import truistLogo from '@assets/Truist Logo Horizontal_1761095018160.png';
-import ibmLogo from '@assets/IBM Official Logo HD_1761094996486.jpeg';
-import usaaLogo from '@assets/USAA Logo Horizontal_1761095018160.png';
-import harlandClarkeLogo from '@assets/Harland Clarke Bank Cheque Service_1761094996485.png';
-import tamuccLogo from '@assets/TAMUCC Logo_1761095018159.png';
-import utHealthLogo from '@assets/pngfind.com-university-of-texas-logo-6451175_1761095426091.png';
-import argoLogo from '@assets/New Argo Logo_1761094996486.png';
-import cpsEnergyLogo from '@assets/CPS Energy Logo_1761095488278.png';
+import { useContent, useItems } from '@/lib/content';
+import { logos, LOGOS_ID } from '@/lib/logos';
 
 export default function LogoMarquee() {
-  const clients = [
-    { name: 'Truist Financial', logo: truistLogo },
-    { name: 'IBM', logo: ibmLogo },
-    { name: 'USAA', logo: usaaLogo },
-    { name: 'Harland Clarke', logo: harlandClarkeLogo },
-    { name: 'Texas A&M University', logo: tamuccLogo },
-    { name: 'UT Health San Antonio', logo: utHealthLogo },
-    { name: 'Argo Group', logo: argoLogo },
-    { name: 'CPS Energy', logo: cpsEnergyLogo },
-  ];
+  const { content, ui } = useContent();
+  const clients = useItems(LOGOS_ID, logos).map(({ entry, item }) => {
+    const photo = `${LOGOS_ID}.${entry.id}.photo`;
+    return { src: content.image[photo] ?? item.logo, alt: content.text[`${photo}.alt`] ?? `${item.name} logo` };
+  });
 
   return (
-    <div className="w-full overflow-hidden bg-muted/30 py-8 border-y border-border">
+    <div className="relative w-full overflow-hidden bg-muted/30 py-8 border-y border-border">
       <div className="flex items-center gap-8 animate-marquee">
         {[...clients, ...clients, ...clients, ...clients].map((client, index) => (
           <div
@@ -28,14 +17,15 @@ export default function LogoMarquee() {
             className="flex items-center justify-center opacity-80 hover:opacity-100 transition-all duration-300 flex-shrink-0"
           >
             <img
-              src={client.logo}
-              alt={`${client.name} logo`}
+              src={client.src}
+              alt={client.alt}
               loading="lazy"
               className="h-8 w-auto object-contain"
             />
           </div>
         ))}
       </div>
+      {ui && <ui.LogoStripNote />}
     </div>
   );
 }
